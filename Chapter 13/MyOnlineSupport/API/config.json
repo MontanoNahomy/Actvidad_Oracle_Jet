@@ -1,0 +1,54 @@
+{
+    "note": "Mock API server configuration for MyOnlineSupport",
+    "mockDirectory": "./mocks",
+    "staticDirectory": "./mocks",
+    "staticPath": "/",
+    "port": "8080",
+    "latency": 0,
+    "logRequestHeaders": false,
+    "allowedDomains": [
+        "*"
+    ],
+    "allowedHeaders": [
+        "Content-Type",
+        "Authorization"
+    ],
+    "webServices": {
+        "tickets": {
+            "mockFile": "tickets/GET.mock",
+            "verbs": [
+                "GET",
+                "POST",
+                "OPTIONS"
+            ]
+        },
+        "tickets/:id": {
+            "mockFile": "tickets/__/PUT.mock",
+            "verbs": [
+                "PUT",
+                "OPTIONS"
+            ]
+        },
+        "tickets/replies/:ticketId": {
+            "mockFile": "tickets/replies/__/GET.mock",
+            "verbs": [
+                "GET",
+                "POST",
+                "OPTIONS"
+            ]
+        },
+        "tickets/upload/:ticketId": {
+            "mockFile": "tickets/upload/__/POST.mock",
+            "verbs": [
+                "POST"
+            ]
+        },
+        "representative-information/:id": {
+            "mockFile": "representative-information/1/GET.mock",
+            "verbs": [
+                "GET"
+            ],
+            "switch": "id"
+        }
+    }
+}
